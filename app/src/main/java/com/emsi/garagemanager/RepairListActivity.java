@@ -49,6 +49,11 @@ public class RepairListActivity extends AppCompatActivity {
         setContentView(R.layout.activity_repair_list);
         setTitle(R.string.title_repair_list);
 
+        // Affiche la flèche de retour dans l'ActionBar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         dbHelper = new DatabaseHelper(this);
 
         Spinner spinnerStatusFilter = findViewById(R.id.spinnerStatusFilter);
@@ -222,7 +227,11 @@ public class RepairListActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_new_repair) {
+        if (id == android.R.id.home) {
+            // Flèche de retour : ferme l'écran et revient au précédent
+            finish();
+            return true;
+        } else if (id == R.id.action_new_repair) {
             startActivity(new Intent(RepairListActivity.this, ClientListActivity.class));
             return true;
         } else if (id == R.id.action_home) {
@@ -266,10 +275,11 @@ public class RepairListActivity extends AppCompatActivity {
             tvDate.setText(repair.getDate());
             tvStatus.setText(repair.getStatus());
 
-            int statusColorRes = DatabaseHelper.STATUS_COMPLETED.equals(repair.getStatus())
-                    ? R.color.status_done
-                    : R.color.status_in_progress;
-            tvStatus.setTextColor(ContextCompat.getColor(getContext(), statusColorRes));
+            // Badge vert si l'intervention est terminée, orange sinon
+            tvStatus.setBackgroundResource(
+                    DatabaseHelper.STATUS_COMPLETED.equals(repair.getStatus())
+                            ? R.drawable.bg_status_done
+                            : R.drawable.bg_status_in_progress);
 
             ivMenu.setOnClickListener(new View.OnClickListener() {
                 @Override

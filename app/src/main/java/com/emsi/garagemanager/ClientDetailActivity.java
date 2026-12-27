@@ -71,6 +71,11 @@ public class ClientDetailActivity extends AppCompatActivity {
         setContentView(R.layout.activity_client_detail);
         setTitle(R.string.title_client_detail);
 
+        // Affiche la flèche de retour dans l'ActionBar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         dbHelper = new DatabaseHelper(this);
 
         clientId = getIntent().getLongExtra("client_id", -1L);
@@ -200,7 +205,11 @@ public class ClientDetailActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_edit_client) {
+        if (id == android.R.id.home) {
+            // Flèche de retour : ferme l'écran et revient au précédent
+            finish();
+            return true;
+        } else if (id == R.id.action_edit_client) {
             showEditClientDialog();
             return true;
         } else if (id == R.id.action_delete_client) {

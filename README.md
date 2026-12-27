@@ -31,6 +31,10 @@ Hard-coded test credentials in `LoginActivity.java`:
 
 All 9 activities are declared in `app/src/main/AndroidManifest.xml` and display a French title in the ActionBar.
 
+**Back arrow:** every screen except `SplashActivity`, `LoginActivity`, and `HomeActivity` shows a back arrow in the ActionBar, which closes the screen with `finish()`.
+
+**UI improvements:** consistent spacing, cards, and button colors on all screens; icons and colored counters on the home screen; colored status badges in the repair list; centered empty-list messages; a two-column landscape layout for `ClientDetailActivity` (`layout-land/`), and scrollable dialogs.
+
 **Manifest permissions:** `INTERNET` and `ACCESS_NETWORK_STATE` (car brands API), `POST_NOTIFICATIONS` (requested at runtime by `HomeActivity` on Android 13+). The dial button and the PDF export need no permission.
 
 ### 1. `SplashActivity` (`activity_splash.xml`)
@@ -254,6 +258,8 @@ mobile-dev-project/
 - **No hard-coded text or colors:** Every UI string must be defined in `res/values/strings.xml` (`@string/...` or `getString(...)`) and every color in `res/values/colors.xml` (`@color/...` or `ContextCompat.getColor(...)`).
 - **UI Language:** All user-facing strings, titles, validation errors, and dialogs are in **French**.
 - **ActionBar:** Every activity uses the light ActionBar theme (`Theme.MaterialComponents.Light.DarkActionBar`) and sets a localized French title.
+- **Back arrow:** Every screen opened from `HomeActivity` calls `setDisplayHomeAsUpEnabled(true)` in `onCreate` and handles `android.R.id.home` in `onOptionsItemSelected`.
+- **UI style:** 16dp screen padding, 12dp between cards, buttons and fields at least 48dp high. Button colors: orange = main action, dark blue = secondary, red = delete, outlined = cancel/back.
 - **Required Header Comment:** Every Java file and every new/modified XML file must include this header at the top (placed immediately after `<?xml version="1.0" encoding="utf-8"?>` in XML files):
 
 Java template:
