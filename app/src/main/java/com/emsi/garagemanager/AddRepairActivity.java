@@ -57,6 +57,9 @@ public class AddRepairActivity extends AppCompatActivity {
         }
 
         dbHelper = new DatabaseHelper(this);
+        if (!Session.checkAccess(this, Employee.ROLE_ADMIN, Employee.ROLE_ASSISTANT)) {
+            return;
+        }
 
         long clientId = getIntent().getLongExtra("client_id", -1L);
         if (clientId <= 0) {

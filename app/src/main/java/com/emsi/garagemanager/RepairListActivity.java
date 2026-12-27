@@ -55,6 +55,10 @@ public class RepairListActivity extends AppCompatActivity {
         }
 
         dbHelper = new DatabaseHelper(this);
+        if (!Session.checkAccess(this, Employee.ROLE_ADMIN, Employee.ROLE_ASSISTANT,
+                Employee.ROLE_MECHANIC)) {
+            return;
+        }
 
         Spinner spinnerStatusFilter = findViewById(R.id.spinnerStatusFilter);
         ListView lvRepairs = findViewById(R.id.lvRepairs);
@@ -147,6 +151,15 @@ public class RepairListActivity extends AppCompatActivity {
         } else {
             filteredRepairs.addAll(dbHelper.getAllRepairs());
         }
+        // Un mécanicien voit seulement les interventions qui lui sont affectées
+        if (Session.hasRole(this, Employee.ROLE_MECHANIC)) {
+            long mechanicId = Session.getEmployeeId(this);
+            for (int i = filteredRepairs.size() - 1; i >= 0; i--) {
+                if (filteredRepairs.get(i).getMechanicId() != mechanicId) {
+                    filteredRepairs.remove(i);
+                }
+            }
+        }
         adapter.notifyDataSetChanged();
     }
 
@@ -170,6 +183,8 @@ public class RepairListActivity extends AppCompatActivity {
         if (DatabaseHelper.STATUS_COMPLETED.equals(repair.getStatus())) {
             popupMenu.getMenu().findItem(R.id.popup_complete).setEnabled(false);
         }
+        // Seul l'administrateur peut supprimer une intervention
+        popupMenu.getMenu().findItem(R.id.popup_delete).setVisible(Session.isAdmin(this));
         popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
             public boolean onMenuItemClick(MenuItem item) {
@@ -221,6 +236,8 @@ public class RepairListActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_repair_list, menu);
+        menu.findItem(R.id.action_new_repair).setVisible(
+                Session.hasRole(this, Employee.ROLE_ADMIN, Employee.ROLE_ASSISTANT));
         return true;
     }
 

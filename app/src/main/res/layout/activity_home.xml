@@ -235,6 +235,38 @@
             android:textStyle="bold" />
 
         <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnStock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_primary"
+            android:drawableStart="@drawable/ic_stock"
+            android:drawablePadding="12dp"
+            android:gravity="start|center_vertical"
+            android:minHeight="48dp"
+            android:text="@string/title_stock"
+            android:textAllCaps="false"
+            android:textColor="@color/text_on_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnEmployees"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_primary"
+            android:drawableStart="@drawable/ic_employees"
+            android:drawablePadding="12dp"
+            android:gravity="start|center_vertical"
+            android:minHeight="48dp"
+            android:text="@string/title_employees"
+            android:textAllCaps="false"
+            android:textColor="@color/text_on_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnStatistics"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

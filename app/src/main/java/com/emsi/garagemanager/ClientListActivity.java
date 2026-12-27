@@ -46,6 +46,9 @@ public class ClientListActivity extends AppCompatActivity {
         }
 
         dbHelper = new DatabaseHelper(this);
+        if (!Session.checkAccess(this, Employee.ROLE_ADMIN, Employee.ROLE_ASSISTANT)) {
+            return;
+        }
 
         etSearchClient = findViewById(R.id.etSearchClient);
         ListView lvClients = findViewById(R.id.lvClients);

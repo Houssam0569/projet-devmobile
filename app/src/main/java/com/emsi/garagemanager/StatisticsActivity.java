@@ -32,6 +32,9 @@ public class StatisticsActivity extends AppCompatActivity {
         }
 
         dbHelper = new DatabaseHelper(this);
+        if (!Session.checkAccess(this, Employee.ROLE_ADMIN)) {
+            return;
+        }
         showStatistics();
     }
 

@@ -158,6 +158,44 @@
                 tools:text="En cours" />
         </LinearLayout>
 
+        <!-- Mécanicien affecté et pièces prises dans le stock -->
+        <LinearLayout
+            style="@style/GarageCard"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                style="@style/GarageTitle"
+                android:text="@string/label_mechanic" />
+
+            <TextView
+                android:id="@+id/tvDetailMechanic"
+                style="@style/GarageBody" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAssignMechanic"
+                style="@style/GarageButtonPrimary"
+                android:text="@string/btn_assign_mechanic" />
+
+            <TextView
+                style="@style/GarageTitle"
+                android:text="@string/label_stock_parts"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:id="@+id/tvDetailStockParts"
+                style="@style/GarageBody" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnUsePart"
+                style="@style/GarageButtonPrimary"
+                android:text="@string/btn_use_part" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnReturnPart"
+                style="@style/GarageButtonSecondary"
+                android:text="@string/btn_return_part" />
+        </LinearLayout>
+
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnMarkCompleted"
             android:layout_width="match_parent"

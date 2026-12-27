@@ -77,6 +77,9 @@ public class ClientDetailActivity extends AppCompatActivity {
         }
 
         dbHelper = new DatabaseHelper(this);
+        if (!Session.checkAccess(this, Employee.ROLE_ADMIN, Employee.ROLE_ASSISTANT)) {
+            return;
+        }
 
         clientId = getIntent().getLongExtra("client_id", -1L);
         if (clientId <= 0) {
@@ -199,6 +202,8 @@ public class ClientDetailActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_client_detail, menu);
+        // Seul l'administrateur peut supprimer un client
+        menu.findItem(R.id.action_delete_client).setVisible(Session.isAdmin(this));
         return true;
     }
 
